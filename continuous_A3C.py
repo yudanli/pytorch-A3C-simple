@@ -56,13 +56,13 @@ class Net(nn.Module):
         self.train()
         mu, sigma, values = self.forward(s)
         td = v_t - values
-        c_loss = td.pow(2)
+        c_loss = td.pow(2) #critic loss
 
         m = self.distribution(mu, sigma)
         log_prob = m.log_prob(a)
         entropy = 0.5 + 0.5 * math.log(2 * math.pi) + torch.log(m.scale)  # exploration
-        exp_v = log_prob * td.detach() + 0.005 * entropy
-        a_loss = -exp_v
+        exp_v = log_prob * td.detach() + 0.005 * entropy #note td is detached
+        a_loss = -exp_v #actor loss
         total_loss = (a_loss + c_loss).mean()
         return total_loss
 
